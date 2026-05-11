@@ -12,6 +12,7 @@ import json
 import threading
 import psutil
 import signal
+import pandas as pd
 
 
 # 获取脚本所在目录的绝对路径
@@ -390,7 +391,85 @@ class MultiImageClicker:
         return success_count == len(self.operations)
 
     def run_scripts(self):
-        subprocess.Popen(["python", "msg_deliver_try.py"], cwd=r"D:\PythonProject\MainToy")
+        if self._is_market_closed() or not self._is_trading_day():
+            print("非交易日或者已收盘，自动退出")
+            return
+        # 1. 启动三个子进程，保存 Popen 对象以便后续控制
+        procs = []
+        procs.append(subprocess.Popen(
+            ["python", "msg_deliver_try.py"],
+            cwd=r"D:\PythonProject\MainToy"
+        ))
+        procs.append(subprocess.Popen(
+            ["python", "wrmonitor.py"],
+            cwd=r"D:\PythonProject\MainToy\finanCalc"
+        ))
+        procs.append(subprocess.Popen(
+            ["python", "report_news_data.py"],
+            cwd=r"D:\PythonProject\MainToy\finanCalc"
+        ))
+        procs.append(subprocess.Popen(
+            ["python", "listen_up_dingtalk.py"],
+            cwd=r"D:\PythonProject\MainToy\finanCalc"
+        ))
+        procs.append(subprocess.Popen(
+            ["python", "autotrade.py"],
+            cwd=r"D:\PythonProject\MainToy\trade"
+        ))
+
+        # 2. 收盘检测循环（在主线程中阻塞，直到满足关机条件）
+        print("子进程已启动，进入收盘检测...")
+        while True:
+            # 建议每 30 秒检测一次，避免过于频繁
+            time.sleep(30)
+            if self._is_market_closed() and self._is_trading_day():
+                print("检测到 A 股已收盘，开始执行优雅关机流程...")
+                break
+
+        # 3. 优雅终止子进程（发送 terminate 信号）
+        print("正在终止子进程...")
+        for p in procs:
+            if p.poll() is None:  # 进程还在运行
+                p.terminate()
+
+        # 4. 等待最多 5 秒，让子进程有机会清理并退出
+        time.sleep(5)
+
+        # 5. 强制终止仍未退出的子进程
+        for p in procs:
+            if p.poll() is None:
+                print(f"进程 {p.pid} 未响应 terminate，执行 kill")
+                p.kill()
+
+        # 6. 执行系统关机
+        print("所有子进程已结束，10 秒后自动关机...")
+        # 提供 10 秒倒计时，方便用户取消（可通过 shutdown /a 取消）
+        os.system("shutdown /s /t 10")
+
+    # 辅助方法：判断是否为交易日（需根据实际情况完善）
+    def _is_trading_day(self, date: datetime = None):
+        if date is None:
+            date = datetime.now()
+        try:
+            import akshare as ak
+            df = ak.tool_trade_date_hist_sina()
+            # 将 trade_date 列转为 datetime 类型
+            df['trade_date'] = pd.to_datetime(df['trade_date'])
+            target_date = pd.to_datetime(date.date())
+            return (df['trade_date'] == target_date).any()
+        except Exception as e:
+            logging.warning(f"获取交易日历失败: {e}，使用简易判断（周一至周五）")
+            return date.weekday() < 5
+
+
+    # 辅助方法：判断是否收盘
+    def _is_market_closed(self):
+        """判断当前时间是否在 A 股收盘后（15:00:00 之后）"""
+        now = datetime.now()
+        # 收盘时间设为 15:00:30，给行情同步留出缓冲
+        close_time = now.replace(hour=15, minute=0, second=30)
+        return now >= close_time
+
     def schedule_tasks(self):
         """设置定时任务"""
         schedule_times = self.config.get("schedule_times", ["09:10", "14:00", "18:00"])
