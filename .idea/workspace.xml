@@ -5,36 +5,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="200ddc99-04a7-4404-b1cf-9f459bff7725" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/finanCalc/backup.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/finanCalc/baostock_daily.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/finanCalc/conversation_history/conversation_2026-04-20.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/finanCalc/conversation_history/conversation_2026-04-21.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/finanCalc/conversation_history/conversation_2026-04-22.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/finanCalc/conversation_history/conversation_2026-04-23.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/finanCalc/conversation_history/conversation_2026-04-24.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/finanCalc/conversation_history/conversation_2026-04-27.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/finanCalc/conversation_history/conversation_2026-04-28.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/finanCalc/conversation_history/conversation_2026-04-29.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/finanCalc/conversation_history/conversation_2026-04-30.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/finanCalc/conversation_history/conversation_2026-05-07.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/finanCalc/conversation_history/conversation_2026-05-08.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/finanCalc/conversation_history/conversation_2026-05-11.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/finanCalc/listen_up_dingtalk.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/finanCalc/report_news_data.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/finanCalc/test.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/finanCalc/try.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/help.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tools/llm_client.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/trade/ai_decisions.jsonl" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/trade/autotrade.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/trade/autotrade_optimized.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/trade/backtest_core.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/trade/jin10_news_fetcher.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/trade/position_state.pkl" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/trade/trade_data_fetcher.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/trade/trade_log.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/trade/try.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/autorun/multi_image_clicker.log" beforeDir="false" afterPath="$PROJECT_DIR$/autorun/multi_image_clicker.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/finanCalc/baostock_daily.py" beforeDir="false" afterPath="$PROJECT_DIR$/finanCalc/baostock_daily.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/finanCalc/report_news_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/finanCalc/report_news_data.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tools/llm_client.py" beforeDir="false" afterPath="$PROJECT_DIR$/tools/llm_client.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tools/notifycation.py" beforeDir="false" afterPath="$PROJECT_DIR$/tools/notifycation.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/trade/ai_decisions.jsonl" beforeDir="false" afterPath="$PROJECT_DIR$/trade/ai_decisions.jsonl" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/trade/autotrade.py" beforeDir="false" afterPath="$PROJECT_DIR$/trade/autotrade.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/trade/position_state.pkl" beforeDir="false" afterPath="$PROJECT_DIR$/trade/position_state.pkl" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/trade/trade_data_fetcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/trade/trade_data_fetcher.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/trade/trade_log.csv" beforeDir="false" afterPath="$PROJECT_DIR$/trade/trade_log.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/trade/try.py" beforeDir="false" afterPath="$PROJECT_DIR$/trade/try.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -59,24 +41,25 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowFactoryState&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.highlight.mappings&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.highlight.symlinks&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.show.date&quot;: &quot;false&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.show.permissions&quot;: &quot;false&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.show.size&quot;: &quot;false&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/PythonProject/MainToy/tools&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;http.proxy&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_ADD_EXTERNAL_FILES": "true",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "WebServerToolWindowFactoryState": "true",
+    "WebServerToolWindowPanel.toolwindow.highlight.mappings": "true",
+    "WebServerToolWindowPanel.toolwindow.highlight.symlinks": "true",
+    "WebServerToolWindowPanel.toolwindow.show.date": "false",
+    "WebServerToolWindowPanel.toolwindow.show.permissions": "false",
+    "WebServerToolWindowPanel.toolwindow.show.size": "false",
+    "last_opened_file_path": "D:/PythonProject/MainToy/tools",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "settings.editor.selected.configurable": "http.proxy",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="D:\PythonProject\MainToy\tools" />
@@ -86,7 +69,7 @@
       <recent name="D:\python_project\MainToy" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.msg_deliver_try">
+  <component name="RunManager" selected="Python.autotrade">
     <configuration name="Unnamed" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
       <module name="MainToy" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -117,12 +100,12 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/trade" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/trade/refactored" />
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/trade/autotrade.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/trade/refactored/autotrade.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
@@ -131,29 +114,7 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
-    <configuration name="jin10_news_fetcher" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
-      <module name="MainToy" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/trade" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/trade/jin10_news_fetcher.py" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration name="listen_up_dingtalk" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+    <configuration name="baostock_daily" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="MainToy" />
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
@@ -166,7 +127,7 @@
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/finanCalc/listen_up_dingtalk.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/finanCalc/baostock_daily.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
@@ -175,7 +136,7 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
-    <configuration name="llm_client" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+    <configuration name="baostock_daily_cached" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="MainToy" />
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
@@ -183,12 +144,34 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/tools" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/finanCalc" />
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/tools/llm_client.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/finanCalc/baostock_daily_cached.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="listen_up_dingtalk_v2" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="MainToy" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/finanCalc" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/finanCalc/listen_up_dingtalk_v2.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
@@ -221,19 +204,19 @@
     </configuration>
     <list>
       <item itemvalue="Python.Unnamed" />
-      <item itemvalue="Python.listen_up_dingtalk" />
+      <item itemvalue="Python.baostock_daily" />
+      <item itemvalue="Python.baostock_daily_cached" />
+      <item itemvalue="Python.listen_up_dingtalk_v2" />
       <item itemvalue="Python.msg_deliver_try" />
-      <item itemvalue="Python.llm_client" />
-      <item itemvalue="Python.jin10_news_fetcher" />
       <item itemvalue="Python.autotrade" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Python.msg_deliver_try" />
-        <item itemvalue="Python.listen_up_dingtalk" />
         <item itemvalue="Python.autotrade" />
-        <item itemvalue="Python.llm_client" />
-        <item itemvalue="Python.jin10_news_fetcher" />
+        <item itemvalue="Python.baostock_daily_cached" />
+        <item itemvalue="Python.baostock_daily" />
+        <item itemvalue="Python.listen_up_dingtalk_v2" />
+        <item itemvalue="Python.msg_deliver_try" />
       </list>
     </recent_temporary>
   </component>
@@ -301,7 +284,16 @@
       <workItem from="1778214097537" duration="1527000" />
       <workItem from="1778239492615" duration="982000" />
       <workItem from="1778462225951" duration="30000" />
-      <workItem from="1778477421561" duration="5001000" />
+      <workItem from="1778477421561" duration="5409000" />
+      <workItem from="1778551036791" duration="4363000" />
+      <workItem from="1778645743757" duration="1737000" />
+      <workItem from="1778723310237" duration="2153000" />
+      <workItem from="1778809392160" duration="2145000" />
+      <workItem from="1779078841875" duration="6109000" />
+      <workItem from="1779112451177" duration="1868000" />
+      <workItem from="1779152538631" duration="1606000" />
+      <workItem from="1779280827052" duration="112000" />
+      <workItem from="1779282625825" duration="2713000" />
     </task>
     <servers />
   </component>
@@ -311,11 +303,6 @@
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/finanCalc/listen_up_dingtalk.py</url>
-          <line>23</line>
-          <option name="timeStamp" value="6" />
-        </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/finanCalc/try.py</url>
           <line>117</line>
@@ -328,32 +315,34 @@
     <SUITE FILE_PATH="coverage/MainToy$ScreenClick.coverage" NAME="ScreenClick Coverage Results" MODIFIED="1691068755580" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/MainToy$objs.coverage" NAME="objs Coverage Results" MODIFIED="1776882362578" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/../../Scoop/apps/anaconda3/current/App/envs/MainToy/Lib/site-packages/tqsdk" />
     <SUITE FILE_PATH="coverage/MainToy$baota_daily__1_.coverage" NAME="baota_daily (1) Coverage Results" MODIFIED="1775743477806" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
-    <SUITE FILE_PATH="coverage/MainToy$trade_data_fetcher.coverage" NAME="trade_data_fetcher Coverage Results" MODIFIED="1776872671981" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/trade" />
-    <SUITE FILE_PATH="coverage/MainToy$autotrade.coverage" NAME="autotrade Coverage Results" MODIFIED="1778479002939" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/trade" />
+    <SUITE FILE_PATH="coverage/MainToy$trade_data_fetcher.coverage" NAME="trade_data_fetcher Coverage Results" MODIFIED="1779116155301" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/trade" />
+    <SUITE FILE_PATH="coverage/MainToy$autotrade.coverage" NAME="autotrade Coverage Results" MODIFIED="1779285322592" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/trade/refactored" />
     <SUITE FILE_PATH="coverage/MainToy$main.coverage" NAME="main Coverage Results" MODIFIED="1694507239672" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/attendance" />
     <SUITE FILE_PATH="coverage/cal_rate_py$msg_deliver.coverage" NAME="msg_deliver Coverage Results" MODIFIED="1755180460591" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/MainToy$wrmonitor.coverage" NAME="wrmonitor Coverage Results" MODIFIED="1776870584428" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
+    <SUITE FILE_PATH="coverage/MainToy$wrmonitor.coverage" NAME="wrmonitor Coverage Results" MODIFIED="1779152826916" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
     <SUITE FILE_PATH="coverage/MainToy$auto_action__1_.coverage" NAME="auto_action (1) Coverage Results" MODIFIED="1692351524072" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/MainToy$test.coverage" NAME="test Coverage Results" MODIFIED="1776946985925" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
     <SUITE FILE_PATH="coverage/MainToy$rqclean.coverage" NAME="rqclean Coverage Results" MODIFIED="1771084428273" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/MainToy$listen_up_dingtalk.coverage" NAME="listen_up_dingtalk Coverage Results" MODIFIED="1778479067060" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
+    <SUITE FILE_PATH="coverage/MainToy$listen_up_dingtalk.coverage" NAME="listen_up_dingtalk Coverage Results" MODIFIED="1779152796939" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
     <SUITE FILE_PATH="coverage/MainToy$run.coverage" NAME="run Coverage Results" MODIFIED="1709084763314" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/MainToy$mlp.coverage" NAME="mlp Coverage Results" MODIFIED="1695977438657" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/MainToy$Requests.coverage" NAME="Requests Coverage Results" MODIFIED="1714887093412" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/MainToy$msg_deliver_try.coverage" NAME="msg_deliver_try Coverage Results" MODIFIED="1778479077391" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/MainToy$msg_deliver_try.coverage" NAME="msg_deliver_try Coverage Results" MODIFIED="1779152835054" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/cal_rate_py$msg_deliver_try.coverage" NAME="msg_deliver_try Coverage Results" MODIFIED="1771904224080" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/MainToy$try__1_.coverage" NAME="try (1) Coverage Results" MODIFIED="1776947499102" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
     <SUITE FILE_PATH="coverage/cal_rate_py$infocollect.coverage" NAME="infocollect Coverage Results" MODIFIED="1764494413643" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/MainToy$listen_up_dingtalk_v2.coverage" NAME="listen_up_dingtalk_v2 Coverage Results" MODIFIED="1779283706567" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
     <SUITE FILE_PATH="coverage/cal_rate_py$wrmonitor.coverage" NAME="wrmonitor Coverage Results" MODIFIED="1771910514071" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
     <SUITE FILE_PATH="coverage/MainToy$baostock_daily__1_.coverage" NAME="baostock_daily (1) Coverage Results" MODIFIED="1775862663077" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
     <SUITE FILE_PATH="coverage/MainToy$akshare_data.coverage" NAME="akshare_data Coverage Results" MODIFIED="1775674407606" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
+    <SUITE FILE_PATH="coverage/MainToy$baostock_daily_cached.coverage" NAME="baostock_daily_cached Coverage Results" MODIFIED="1779285218350" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
     <SUITE FILE_PATH="coverage/MainToy$llm_client.coverage" NAME="llm_client Coverage Results" MODIFIED="1778462239701" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tools" />
     <SUITE FILE_PATH="coverage/cal_rate_py$mingchaoauto.coverage" NAME="mingchaoauto Coverage Results" MODIFIED="1760529557078" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/autorun" />
     <SUITE FILE_PATH="coverage/MainToy$kshare_daily__1_.coverage" NAME="kshare_daily (1) Coverage Results" MODIFIED="1775743492005" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
     <SUITE FILE_PATH="coverage/MainToy$gpt4_api.coverage" NAME="gpt4_api Coverage Results" MODIFIED="1694505240386" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/MainToy$report_news_data__1_.coverage" NAME="report_news_data (1) Coverage Results" MODIFIED="1776428583149" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
-    <SUITE FILE_PATH="coverage/MainToy$baostock_daily.coverage" NAME="baostock_daily Coverage Results" MODIFIED="1776883330113" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
-    <SUITE FILE_PATH="coverage/MainToy$try.coverage" NAME="try Coverage Results" MODIFIED="1776888238230" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/trade" />
+    <SUITE FILE_PATH="coverage/MainToy$baostock_daily.coverage" NAME="baostock_daily Coverage Results" MODIFIED="1779284282919" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
+    <SUITE FILE_PATH="coverage/MainToy$try.coverage" NAME="try Coverage Results" MODIFIED="1779083305721" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/trade" />
     <SUITE FILE_PATH="coverage/MainToy$fetch_jin10.coverage" NAME="fetch_jin10 Coverage Results" MODIFIED="1775749948106" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
     <SUITE FILE_PATH="coverage/MainToy$jin10_news_fetcher.coverage" NAME="jin10_news_fetcher Coverage Results" MODIFIED="1776947601019" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/trade" />
     <SUITE FILE_PATH="coverage/MainToy$cal_rate.coverage" NAME="cal_rate Coverage Results" MODIFIED="1710297199130" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
@@ -361,6 +350,6 @@
     <SUITE FILE_PATH="coverage/MainToy$autoworkflow.coverage" NAME="autoworkflow Coverage Results" MODIFIED="1776423428840" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/autorun" />
     <SUITE FILE_PATH="coverage/cal_rate_py$api.coverage" NAME="api Coverage Results" MODIFIED="1761992193462" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tryapi" />
     <SUITE FILE_PATH="coverage/MainToy$help.coverage" NAME="help Coverage Results" MODIFIED="1773559604785" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/MainToy$report_news_data.coverage" NAME="report_news_data Coverage Results" MODIFIED="1776945709513" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
+    <SUITE FILE_PATH="coverage/MainToy$report_news_data.coverage" NAME="report_news_data Coverage Results" MODIFIED="1779152803828" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/finanCalc" />
   </component>
 </project>

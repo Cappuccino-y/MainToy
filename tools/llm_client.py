@@ -33,18 +33,11 @@ class OpenAICompatibleClient:
             return answer
         except Exception as e:
             print(f"调用LLM API时发生错误: {e}")
-            return "错误：调用语言模型服务时出错。"
+            raise  # 抛出异常，让上层统一处理
 
     def chat(self, messages: list) -> str:
         """
         多轮对话：传入完整的 messages 列表，返回模型回复。
-        messages 格式示例：
-        [
-            {"role": "system", "content": "你是一个助手"},
-            {"role": "user", "content": "你好"},
-            {"role": "assistant", "content": "你好，有什么可以帮您？"},
-            {"role": "user", "content": "今天天气如何？"}
-        ]
         """
         print("正在调用大语言模型（多轮对话）...")
         try:
@@ -58,7 +51,7 @@ class OpenAICompatibleClient:
             return answer
         except Exception as e:
             print(f"调用LLM API时发生错误: {e}")
-            return "错误：调用语言模型服务时出错。"
+            raise  # 抛出异常，让上层统一处理
 
 if __name__ == "__main__":
     client = OpenAICompatibleClient()

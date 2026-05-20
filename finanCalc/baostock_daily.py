@@ -1,3 +1,15 @@
+import os
+
+# 启用东方财富反爬补丁 (ENABLE_EASTMONEY_PATCH)
+# 必须在 import efinance 之前启用
+os.environ['no_proxy'] = 'push2his.eastmoney.com,push2.eastmoney.com,fund.eastmoney.com,anonflow2.eastmoney.com'
+
+# 添加 trade 目录到 Python 路径以导入 eastmoney_patch
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'trade'))
+from eastmoney_patch import enable_eastmoney_patch
+enable_eastmoney_patch()
+
 import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta
@@ -5,7 +17,6 @@ from typing import Dict, Optional, List
 import time
 import requests
 import logging
-import os
 
 try:
     import efinance as ef
@@ -482,8 +493,12 @@ class IndexDataFetcher:
     # ==================== 亚洲指数相关（保留原有实现）====================
     def get_asian_indices_5min_bars(self) -> Dict[str, dict]:
         result = {"timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "indices": {}}
-        proxy_url = os.environ.get("HTTPS_PROXY", os.environ.get("HTTP_PROXY", "http://127.0.0.1:7890"))
-        proxies = {"http": proxy_url, "https": proxy_url}
+        # Yahoo Finance 需要代理，但 eastmoney 不需要
+        proxy_url = os.environ.get("HTTPS_PROXY", os.environ.get("HTTP_PROXY"))
+        if proxy_url:
+            proxies = {"http": proxy_url, "https": proxy_url}
+        else:
+            proxies = None
         headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/json", "Referer": "https://finance.yahoo.com/"}
         index_map = {"nikkei225": "^N225", "kospi": "^KS11"}
         for key, symbol in index_map.items():

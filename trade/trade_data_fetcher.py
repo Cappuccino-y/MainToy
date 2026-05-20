@@ -1,3 +1,22 @@
+import os
+import sys
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# 启用东方财富反爬补丁 (ENABLE_EASTMONEY_PATCH)
+# 来源: https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/src/patches/eastmoney_patch.py
+# 必须在 import efinance 之前启用
+os.environ['no_proxy'] = 'push2his.eastmoney.com,push2.eastmoney.com,fund.eastmoney.com,anonflow2.eastmoney.com'
+
+# 兼容不同运行路径：eastmoney_patch.py 与 trade_data_fetcher.py 同目录
+_current_dir = os.path.dirname(os.path.abspath(__file__))
+if _current_dir not in sys.path:
+    sys.path.insert(0, _current_dir)
+
+from eastmoney_patch import enable_eastmoney_patch
+enable_eastmoney_patch()
+
 import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta
@@ -5,7 +24,6 @@ from typing import Dict, Optional, List
 import time
 import requests
 import logging
-import os
 
 try:
     import efinance as ef
@@ -105,13 +123,9 @@ class IndexDataFetcher:
             needed_cols = ['datetime', 'open', 'high', 'low', 'close', 'volume', 'amount', 'turnover_rate']
             df = df[[c for c in needed_cols if c in df.columns]]
 
-            # 转换数据类型（turnover_rate 为 float）
-            for col in ['open', 'high', 'low', 'close', 'volume', 'amount', 'turnover_rate']:
-                if col in df.columns:
-                    df[col] = pd.to_numeric(df[col], errors='coerce')
-
-            # 转换数据类型
-            for col in ['open', 'high', 'low', 'close', 'volume', 'amount']:
+            # 转换数据类型（合并去重，避免重复 to_numeric）
+            numeric_cols = ['open', 'high', 'low', 'close', 'volume', 'amount', 'turnover_rate']
+            for col in numeric_cols:
                 if col in df.columns:
                     df[col] = pd.to_numeric(df[col], errors='coerce')
 

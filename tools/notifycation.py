@@ -1,3 +1,4 @@
+import logging
 import requests
 from urllib.parse import urlencode
 import urllib.parse
@@ -5,6 +6,8 @@ import time
 import hmac
 import hashlib
 import base64
+
+logger = logging.getLogger(__name__)
 
 def send_dingtalk_message(content):
     """发送钉钉机器人Markdown消息"""
@@ -20,10 +23,10 @@ def send_dingtalk_message(content):
 
     headers = {"Content-Type": "application/json"}
     data = {
-        "msgtype": "markdown",           # 关键修改
+        "msgtype": "markdown",
         "markdown": {
-            "title": "金融技术提醒",              # 消息标题
-            "text": content              # Markdown正文
+            "title": "金融技术提醒",
+            "text": content
         },
         "at": {
             "isAtAll": True
@@ -31,13 +34,13 @@ def send_dingtalk_message(content):
     }
 
     try:
-        response = requests.post(url, json=data, headers=headers)
+        response = requests.post(url, json=data, headers=headers, timeout=10)
         if response.status_code == 200:
-            print("钉钉消息发送成功")
+            logger.info("钉钉消息发送成功")
         else:
-            print(f"发送失败：{response.text}")
+            logger.error(f"发送失败：{response.text}")
     except Exception as e:
-        print(f"网络异常：{str(e)}")
+        logger.error(f"网络异常：{str(e)}")
 
 
 if __name__ == "__main__":

@@ -448,6 +448,8 @@ class IMTradingSystem:
             "stop_loss": 数字,                // 入场后初始止损价
             "take_profit": 数字               // 入场后止盈目标价
           },
+          "stop_loss": 数字,  // 若 conditional_entry 为 null 且 action ≠ WAIT，必须提供，否则为0
+          "take_profit": 数字,  // 若 conditional_entry 为 null 且 action ≠ WAIT，必须提供，否则为0
           "confidence": 0.0-1.0,              // 信号置信度（改进评分规则）
           "adjust_existing": {                // 调整已有持仓止损/止盈，无变化填null
             "new_stop_loss": 数字|null,
@@ -535,6 +537,12 @@ class IMTradingSystem:
         - 你收到的**持仓信息**（开仓均价、止损、止盈）全部是**IM 期货价格**。
         - 两者存在基差（一般为负，期货低于指数），请不要直接比较绝对值，例如不能因为期货价远低于指数均线就认为持仓安全。
         - 当你需要根据技术位调整止损时，应先用指数点位思考（如“止损应上移至指数支撑位 8300”），输出 adjust_existing / 条件单价格时依然输出**指数点位**，系统会自动转换为期货价。
+
+        ⚠️ 再次重申：
+        - 所有你在 `stop_loss`、`take_profit`、`adjust_existing`、`conditional_entry` 中填写的价格，
+          必须是**中证1000指数点位**，绝不能填期货价格。
+        - 系统会自动用最新基差比率转换为期货价，你无需操心。
+        - 如果你填了期货价格，会导致止损/止盈严重偏移，造成巨大风险。
 
         ## 📈 条件单使用规则（鼓励设置，作为主要交易手段）
         - 条件单是你的**进攻利器**，不要求在绝对完美的位置才设。
@@ -826,8 +834,17 @@ class IMTradingSystem:
                 else:
                     limit_price = self.im_quote.bid_price1 if self.im_quote.bid_price1 > 0 else self.im_quote.last_price
 
-            stop_loss = conv(decision.get('stop_loss', 0))
-            take_profit = conv(decision.get('take_profit', 0))
+            # 新增：有效性检查
+            if action not in ('WAIT',) and not cond:  # 既不是等待，也不是条件单（立即单）
+                stop_loss = conv(decision.get('stop_loss', 0))
+                take_profit = conv(decision.get('take_profit', 0))
+                if not stop_loss or not take_profit or stop_loss <= 0 or take_profit <= 0:
+                    logging.error("AI 为立即单提供了无效的止损/止盈，拒绝开仓")
+                    notifycation.send_dingtalk_message(
+                        f"⚠️ AI 决策异常：立即单缺少止损/止盈，action={action}, sl={stop_loss}, tp={take_profit}"
+                    )
+                    return  # 直接跳过本次决策
+
             volume = min(volume, self.get_max_lots())
             direction_full = 'BUY' if action == 'BUY' else 'SELL'
 
