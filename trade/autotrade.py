@@ -461,13 +461,23 @@ class IMTradingSystem:
         ## 📈 波动率风控框架（基于 ATR，已按市场状态动态调整）
         你的止损止盈必须围绕“真实波动幅度(ATR)”构建。系统已提供当前15分钟、60分钟及5分钟ATR值（均为IM期货价格点数），以及 **Stress Level = 5minATR / 60minATR**。
         
-        ### 1. 初始止损距离的动态选择
-        根据 Stress Level 所处的波动环境，初始止损距离的倍数自动调整：
-        - **平静期（Stress Level < 1.2）**：止损距离 = **1.5～2.0 倍 15minATR**。窄幅震荡时偏紧，避免大亏。
-        - **正常期（1.2 ≤ Stress Level < 2.0）**：止损距离 = **1.5～2.5 倍 15minATR**。标准保护。
-        - **高波动期（Stress Level ≥ 2.0）**：系统已禁止新开仓，若因特殊原因仍需设置止损（如已持仓调整），止损距离可放宽至 **2.0～3.0 倍 15minATR**，同时必须降低仓位，保证单笔风险不超过2%。
+        ### 1. 初始止损距离的动态选择（必须严格遵守）
         
-        止损价 **必须** 落在最近的技术结构（前低/前高、均线、布林带）外侧至少3个最小变动价位，除非ATR计算的距离更宽则取宽者。防止随机噪声触发。
+        根据 Stress Level 所处的波动环境，初始止损距离的倍数自动调整：
+        - **平静期（Stress Level < 1.2）**：止损距离 = **1.5 倍 15minATR**（只能取 1.5，禁止扩大）
+        - **正常期（1.2 ≤ Stress Level < 2.0）**：止损距离 = **1.5～2.0 倍 15minATR**（优先 1.5）
+        - **高波动期（Stress Level ≥ 2.0）**：系统已禁止新开仓，此处不适用
+        
+        止损距离的计算方式：
+        1. 先用对应倍数 × 15minATR 得到一个标准距离 D。
+        2. 寻找最近的关键技术位（前低/前高、密集成交区、布林带上下轨），计算该技术位到入场价的距离 D_tech。
+        3. **仅当 D_tech 与 D 的差值 ≤ 0.3 倍 15minATR 时**，才可将止损放在该技术位外侧（技术位 ± 3 个最小变动价位）。否则，**必须严格使用 D 作为止损距离**，技术位不可作为放宽止损的理由。
+        4. 止损价绝对值必须在入场价基础上沿持仓不利方向位移精确的 D 点，不得随意取整或向远侧大幅偏移。
+        
+        **禁止行为**：
+        - 禁止以“技术位很远”为由，把止损放在比 ATR 计算值更远的位置。
+        - 禁止为了使盈亏比达标而人为拉宽止损。
+        - 禁止在开仓时设置过宽止损，然后依赖后续 adjust 去收紧——初始止损就应该是合理且可接受的。
         
         ### 2. 止盈设置
         - **默认盈亏比 ≥ 1.5:1**（止盈距离至少为止损的1.5倍），确保正向期望。
@@ -900,6 +910,53 @@ class IMTradingSystem:
             if not success:
                 # 平仓失败，立即进入应急模式
                 self.emergency_close(trigger_reason)
+
+    def _execute_market_order_with_retry(self, symbol: str, direction: str, offset: str,
+                                         volume: int, max_retries: int = 3,
+                                         base_market_price: Optional[float] = None,
+                                         tolerance: float = 2.0) -> Optional[float]:
+        """
+        使用对手价下单，并支持追价重试。
+        base_market_price: 初始触发时的对手价（用于重试偏差比较），若为 None 则不限制重试偏差。
+        tolerance: 重试时允许的对手价相对于 base_market_price 的最大绝对偏差。
+        """
+        for attempt in range(max_retries):
+            self.api.wait_update(deadline=time.time() + 2)
+            ask = self.im_quote.ask_price1
+            bid = self.im_quote.bid_price1
+            last = self.im_quote.last_price
+
+            if direction == 'BUY':
+                if ask <= 0:
+                    price = last if last > 0 else 0
+                else:
+                    price = ask  # 首次直接用对手价，不加偏移（因为偏差已检查）
+                current_market = ask if ask > 0 else last
+            else:
+                if bid <= 0:
+                    price = last if last > 0 else 0
+                else:
+                    price = bid
+                current_market = bid if bid > 0 else last
+
+            if price <= 0:
+                logging.error("无法获取有效对手价，放弃下单")
+                return None
+
+            # 如果提供了基准价，检查当前对手价与基准价的偏差（仅在重试时检查？也可以在第一次检查，但第一次已在外部检查过）
+            if base_market_price is not None and attempt > 0:
+                deviation = abs(current_market - base_market_price)
+                if deviation > tolerance:
+                    logging.warning(f"重试时对手价偏离过大({deviation:.2f}>{tolerance:.2f})，停止追单")
+                    notifycation.send_dingtalk_message(f"⚠️ 追单中止：对手价偏差 {deviation:.2f} 点")
+                    break
+
+            logging.info(f"第{attempt + 1}次尝试下单: {direction} {volume}手 @ {price:.2f}")
+            avg_price = self.execute_order_safe(symbol, direction, offset, volume, price, timeout=5)
+            if avg_price is not None:
+                return avg_price
+
+        return None
 
     def execute_order_safe(self, symbol: str, direction: str, offset: str,
                            volume: int, limit_price: float, timeout: int = 30) -> Optional[float]:
@@ -1368,7 +1425,7 @@ class IMTradingSystem:
             logging.error(f"开盘后分析失败: {e}")
 
     def check_conditional_order(self):
-        """实时检查条件单是否触发，若触发则执行开仓"""
+        """实时检查条件单是否触发，若触发则执行开仓（带滑点保护和重试）"""
         global conditional_order
         if not conditional_order or self.emergency_mode:
             return
@@ -1378,8 +1435,9 @@ class IMTradingSystem:
         price = self.im_quote.last_price
         cond = conditional_order
         trigger_type = cond.get('trigger_type')
-        trigger_price = cond.get('trigger_price')
+        trigger_price = cond.get('trigger_price')  # 已在 execute_decision 中转为期货价
 
+        # 1. 检查触发条件
         triggered = False
         if trigger_type == 'PRICE_ABOVE' and price >= trigger_price:
             triggered = True
@@ -1390,23 +1448,45 @@ class IMTradingSystem:
             return
 
         logging.info(f"条件单触发！类型:{trigger_type}, 触发价:{trigger_price}, 现价:{price}")
-        # 防止重复触发（先清掉，即使后续失败也不再重复触发）
+
+        # 2. 立即获取当前对手价（买一 / 卖一），用于偏差检查
+        self.api.wait_update(deadline=time.time() + 2)
+        cond_action = cond['action']  # "BUY" or "SELL"
+        if cond_action == 'BUY':
+            market_price = self.im_quote.ask_price1
+        else:
+            market_price = self.im_quote.bid_price1
+        if market_price <= 0:
+            market_price = price  # 兜底
+
+        # 3. 偏差检查：对手价与触发价之差不能超过 price_tolerance
+        price_tolerance = 3.0  # 0.4 点 = 2 个 IM 最小变动价位，可按需调整
+        deviation = abs(market_price - trigger_price)
+        if deviation > price_tolerance:
+            logging.warning(
+                f"条件单触发后滑点过大：对手价 {market_price}, 触发价 {trigger_price}, 偏差 {deviation:.2f} > {price_tolerance}"
+            )
+            notifycation.send_dingtalk_message(
+                f"⚠️ 条件单触发但滑点过大（偏差{deviation:.2f}），已放弃执行：{cond_action} {cond.get('volume', '-')}手"
+            )
+            conditional_order = None
+            self.save_position_state()
+            return
+
+        # 4. 清除条件单，防止重复触发
         conditional_order = None
         self.save_position_state()
 
-        # ---------- 统一方向 ----------
-        cond_action = cond['action']  # "BUY" or "SELL"
         cond_dir = "LONG" if cond_action == "BUY" else "SHORT"
 
-        # 1. 反向持仓平仓
+        # 5. 反向持仓先平仓
         if current_position['direction'] and current_position['direction'] != cond_dir:
-            logging.warning("存在反向持仓，先平仓再开新仓")
+            logging.warning("存在反向持仓，条件单开仓前先平仓")
             self.close_position("条件单开仓前平反向仓位")
-            # 平仓后 current_position['direction'] 会变成 None，下面继续开仓
 
-        # 2. 同向持仓 → 加仓
+        # 6. 同向持仓 → 加仓（使用对手价 + 重试）
         if current_position['direction'] == cond_dir:
-            volume = min(cond.get('volume', 1), self.get_max_lots())   # ← 补上定义
+            volume = min(cond.get('volume', 1), self.get_max_lots())
             available_lots = self.get_max_lots() - current_position['volume']
             if available_lots <= 0:
                 logging.warning("资金不足，条件单加仓失败")
@@ -1414,19 +1494,16 @@ class IMTradingSystem:
                 return
             if volume > available_lots:
                 volume = available_lots
-            limit_price = cond.get('limit_price', 0)
-            if limit_price <= 0:
-                if cond_action == 'BUY':
-                    limit_price = self.im_quote.ask_price1 if self.im_quote.ask_price1 > 0 else price
-                else:
-                    limit_price = self.im_quote.bid_price1 if self.im_quote.bid_price1 > 0 else price
-            avg_price = self.execute_order_safe(
+
+            avg_price = self._execute_market_order_with_retry(
                 symbol=self.symbol,
                 direction='BUY' if cond_action == 'BUY' else 'SELL',
                 offset='OPEN',
                 volume=volume,
-                limit_price=limit_price
+                base_market_price=market_price,  # 初次触发时的对手价，用于重试偏差控制
+                tolerance=price_tolerance
             )
+
             if avg_price is not None:
                 old_vol = current_position['volume']
                 old_price = current_position['entry_price']
@@ -1449,28 +1526,20 @@ class IMTradingSystem:
             else:
                 logging.error("条件单触发后加仓失败！")
                 notifycation.send_dingtalk_message(f"⚠️ 条件单触发但加仓失败: {cond_action} {volume}手")
-            return   # 加仓后直接返回
+            return
 
-        # 3. 执行开仓
-        limit_price = cond.get('limit_price', 0)
-        # 对手价兜底
-        if limit_price <= 0:
-            if cond_action == 'BUY':
-                limit_price = self.im_quote.ask_price1 if self.im_quote.ask_price1 > 0 else price
-            else:
-                limit_price = self.im_quote.bid_price1 if self.im_quote.bid_price1 > 0 else price
-
+        # 7. 新开仓（使用对手价 + 重试）
         volume = min(cond.get('volume', 1), self.get_max_lots())
-        avg_price = self.execute_order_safe(
+        avg_price = self._execute_market_order_with_retry(
             symbol=self.symbol,
             direction='BUY' if cond_action == 'BUY' else 'SELL',
             offset='OPEN',
             volume=volume,
-            limit_price=limit_price
+            base_market_price=market_price,
+            tolerance=price_tolerance
         )
 
         if avg_price is not None:
-            # 开仓成功，更新持仓状态
             current_position.update({
                 "direction": "LONG" if cond_action == 'BUY' else "SHORT",
                 "volume": volume,
@@ -1489,7 +1558,6 @@ class IMTradingSystem:
             )
             logging.info(f"条件单开仓成功: {cond_action} {volume}手 @ {avg_price:.2f}")
         else:
-            # 开仓失败，记录并告警
             logging.error("条件单触发后开仓失败！")
             notifycation.send_dingtalk_message(
                 f"⚠️ 条件单触发但开仓失败: {cond_action} {volume}手, 请手动处理"

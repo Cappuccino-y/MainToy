@@ -507,51 +507,76 @@ class IndexDataFetcher:
 
     # ==================== 亚洲指数相关（保留原有实现）====================
     def get_asian_indices_5min_bars(self) -> Dict[str, dict]:
+        """使用 yfinance 获取亚洲指数（日经225/KOSPI）5分钟K线数据
+
+        相比直接请求 Yahoo Finance API，yfinance 内部处理了：
+        - Cookie/Crumb 认证流程
+        - Session 管理与复用
+        - 请求重试与退避
+        - 时区处理
+        - 更可靠的成交量数据
+        """
         result = {"timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "indices": {}}
-        proxy_url = os.environ.get("HTTPS_PROXY", os.environ.get("HTTP_PROXY", "http://127.0.0.1:7890"))
-        proxies = {"http": proxy_url, "https": proxy_url}
-        headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/json", "Referer": "https://finance.yahoo.com/"}
+
+        if not YFINANCE_AVAILABLE:
+            logging.warning("yfinance 未安装，无法获取亚洲指数数据")
+            return result
+
         index_map = {"nikkei225": "^N225", "kospi": "^KS11"}
         for key, symbol in index_map.items():
             try:
-                url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=5m&range=1d"
-                resp = requests.get(url, headers=headers, proxies=proxies, timeout=10)
-                if resp.status_code != 200:
-                    continue
-                data = resp.json()
-                chart_result = data.get("chart", {}).get("result", [])
-                if not chart_result:
-                    continue
-                result_data = chart_result[0]
-                meta = result_data.get("meta", {})
-                prev_close = meta.get("previousClose")
+                ticker = yf.Ticker(symbol)
+
+                # 获取前收盘价
+                try:
+                    info = ticker.info
+                    prev_close = info.get('previousClose')
+                except Exception:
+                    prev_close = None
+
                 if prev_close is None or prev_close == 0:
+                    # 降级方案：从日线历史获取昨日收盘
+                    try:
+                        daily = ticker.history(period='5d', interval='1d')
+                        if len(daily) >= 2:
+                            prev_close = daily['Close'].iloc[-2]
+                        elif not daily.empty:
+                            prev_close = daily['Close'].iloc[-1]
+                        else:
+                            continue
+                    except Exception:
+                        continue
+
+                # 获取当日5分钟数据
+                df = ticker.history(period='1d', interval='5m')
+                if df.empty:
                     continue
-                timestamps = result_data.get("timestamp", [])
-                indicators = result_data.get("indicators", {})
-                quote = indicators.get("quote", [{}])[0]
-                opens = quote.get("open", [])
-                highs = quote.get("high", [])
-                lows = quote.get("low", [])
-                closes = quote.get("close", [])
-                volumes = quote.get("volume", [])
+
                 bars = []
-                for i, ts in enumerate(timestamps):
-                    if i >= len(opens) or i >= len(highs) or i >= len(lows) or i >= len(closes):
-                        break
-                    o, h, l, c = opens[i], highs[i], lows[i], closes[i]
-                    if None in (o, h, l, c):
+                for idx, row in df.iterrows():
+                    o, h, l, c = row['Open'], row['High'], row['Low'], row['Close']
+                    if pd.isna(o) or pd.isna(h) or pd.isna(l) or pd.isna(c):
                         continue
                     change_pct = (c - prev_close) / prev_close * 100
                     bars.append({
-                        "time": datetime.fromtimestamp(ts).strftime("%Y-%m-%d %H:%M:%S"),
-                        "open": round(o, 2), "high": round(h, 2), "low": round(l, 2), "close": round(c, 2),
-                        "volume": int(volumes[i]) if i < len(volumes) and volumes[i] else 0,
-                        "change_pct_from_prev_close": round(change_pct, 2)
+                        "time": idx.strftime("%Y-%m-%d %H:%M:%S"),
+                        "open": round(float(o), 2),
+                        "high": round(float(h), 2),
+                        "low": round(float(l), 2),
+                        "close": round(float(c), 2),
+                        "volume": int(row['Volume']) if not pd.isna(row['Volume']) else 0,
+                        "change_pct_from_prev_close": round(float(change_pct), 2)
                     })
-                result["indices"][key] = {"symbol": symbol, "prev_close": round(prev_close, 2), "5min_bars": bars, "bar_count": len(bars)}
+
+                result["indices"][key] = {
+                    "symbol": symbol,
+                    "prev_close": round(float(prev_close), 2),
+                    "5min_bars": bars,
+                    "bar_count": len(bars)
+                }
             except Exception as e:
                 logging.warning(f"获取 {key} 5min 数据失败: {e}")
+
         return result
 
     def __enter__(self):
